@@ -1,5 +1,4 @@
 <?php 
-// Класс одной задачи: хранит её данные и умеет переводить себя в массив и обратно 
 class Task { 
     public $id; 
     public $title; 
@@ -11,16 +10,15 @@ class Task {
         $this->id = $id; 
         $this->title = $title; 
         $this->priority = ($priority === 'high') ? 'high' : 'normal'; 
-        // Если дата не передана (новая задача), ставим текущую дату и время 
         $this->createdAt = $createdAt ?? date("d.m.Y H:i"); 
     } 
  
-    // Переключает статус задачи на противоположный (true <-> false) 
+    // Переключает статус задачи на противоположный
     public function toggle() { 
         $this->done = !$this->done; 
     } 
  
-    // Сериализация: превращаем объект в обычный массив, чтобы записать его в JSON 
+    // Превращаем объект в обычный массив
     public function toArray() { 
         return [ 
             "id" => $this->id, 
@@ -31,8 +29,7 @@ class Task {
         ]; 
     } 
  
-    // Статический метод-фабрика: собирает объект Task обратно из массива после 
-чтения JSON 
+    // Собирает объект обратно из массива 
     public static function fromArray($a) { 
         $task = new Task( 
             $a["id"], 
